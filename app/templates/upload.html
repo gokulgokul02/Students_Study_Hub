@@ -1,0 +1,121 @@
+{% extends 'navbar.html' %}
+{% block content %}
+<style>
+.upload-container {
+    background: rgba(255,255,255,0.9);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.upload-container:hover {
+    transform: translateY(-5px);
+}
+
+.upload-container h1 {
+    color: #2e7d32;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.upload-container input[type="text"],
+.upload-container input[type="file"],
+.upload-container select {
+    width: 90%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.upload-container input:focus,
+.upload-container select:focus {
+    border-color: #43a047;
+    box-shadow: 0 0 8px rgba(67,160,71,0.4);
+    outline: none;
+}
+
+.upload-container input[type="submit"] {
+    background: #2e7d32;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    width: 95%;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+.upload-container input[type="submit"]:hover {
+    background: #43a047;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 520px) {
+    .upload-container {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}
+</style>
+
+<div class="upload-container">
+    <h1>Upload Your Notes</h1>
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="front_page" required><br>
+        <input type="file" name="material" required><br>
+        <input type="text" name="name" placeholder="Enter Name of Notes" required><br>
+        <input type="text" name="description" placeholder="Enter Description" required><br>
+        
+        <select name="standard" required>
+            <option value="">Select Standard</option>
+            <option value="6th">6th</option>
+            <option value="7th">7th</option>
+            <option value="8th">8th</option>
+            <option value="9th">9th</option>
+            <option value="10th">10th</option>
+            <option value="11th">11th</option>
+            <option value="12th">12th</option>
+        </select><br>
+
+        <select name="subject" required>
+            <option value="">Select Subject</option>
+            <option value="Tamil">Tamil</option>
+            <option value="English">English</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Social Science">Social Science</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Accountancy">Accountancy</option>
+            <option value="Economics">Economics</option>
+            <option value="Business Studies">Business Studies</option>
+            <option value="History">History</option>
+            <option value="Geography">Geography</option>
+            <option value="Political Science">Political Science</option>
+            <option value="Sociology">Sociology</option>
+            <option value="Psychology">Psychology</option>
+        </select><br>
+
+        <input onclick="check()" type="submit" value="Upload Notes">
+    </form>
+</div>
+<script>
+    function check(){
+        window.alert("SUCCESS")
+    }
+</script>
+{% endblock %}

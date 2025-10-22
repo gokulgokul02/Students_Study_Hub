@@ -1,0 +1,89 @@
+{% extends 'admin_navbar.html' %}
+{% block content %}
+<div style="padding: 40px; font-family: 'Poppins', sans-serif; background-color: #f3f7f4; min-height: 100vh;">
+    
+    <!-- Add User Button with Icon -->
+    <a href="{% url 'add_user' %}" style="
+        display: inline-flex; 
+        align-items: center; 
+        gap: 8px; 
+        margin-bottom: 20px; 
+        padding: 10px 20px; 
+        background-color: #28a745; 
+        color: #fff; 
+        text-decoration: none; 
+        border-radius: 8px; 
+        font-weight: 500; 
+        transition: background-color 0.3s, transform 0.2s;">
+        <i class="fa-solid fa-user-plus"></i> Add User
+    </a>
+
+    <!-- Total Users -->
+    <h3 style="font-size: 24px; color: #2c3e50; margin-bottom: 20px;">
+        <i class="fa-solid fa-users" style="color:#28a745; margin-right: 8px;"></i>
+        Total Users 
+        <span style="background-color: #28a745; color: #fff; padding: 5px 12px; border-radius: 12px;">{{user_count}}</span>
+    </h3>
+
+    <!-- Users Table -->
+    <table style="
+        width: 100%; 
+        border-collapse: collapse; 
+        background-color: #fff; 
+        border-radius: 12px; 
+        overflow: hidden; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: all 0.3s;">
+        <thead style="background-color: #28a745; color: #fff;">
+            <tr>
+                <th style="padding: 14px 15px; text-align: left;">Username</th>
+                <th style="padding: 14px 15px; text-align: left;">Email Id</th>
+                <th style="padding: 14px 15px; text-align: left;">Password</th>
+                <th style="padding: 14px 15px; text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in user %}
+            <tr style="border-bottom: 1px solid #e0e0e0; transition: background-color 0.3s;">
+                <td style="padding: 12px 15px;">{{user.username}}</td>
+                <td style="padding: 12px 15px;">{{user.email}}</td>
+                <td style="padding: 12px 15px;">{{user.password}}</td>
+                <td style="padding: 12px 15px; text-align: center;">
+                    <a href="{% url 'edit_user' user.id %}" 
+                       style="color: #20c997; margin-right: 10px; font-size: 18px; transition: color 0.3s;">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+                    <a href="{% url 'delete_user' user.id %}" 
+                       style="color: #dc3545; font-size: 18px; transition: color 0.3s;">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Hover effects for interactive UI
+    document.querySelectorAll('table tbody tr').forEach(row => {
+        row.addEventListener('mouseover', () => {
+            row.style.backgroundColor = '#e9f7ef';
+        });
+        row.addEventListener('mouseout', () => {
+            row.style.backgroundColor = '#fff';
+        });
+    });
+
+    // Add slight hover animation for Add User button
+    const addBtn = document.querySelector('a[href*="add_user"]');
+    addBtn.addEventListener('mouseover', () => {
+        addBtn.style.backgroundColor = '#218838';
+        addBtn.style.transform = 'scale(1.05)';
+    });
+    addBtn.addEventListener('mouseout', () => {
+        addBtn.style.backgroundColor = '#28a745';
+        addBtn.style.transform = 'scale(1)';
+    });
+</script>
+{% endblock %}

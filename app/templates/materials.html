@@ -1,0 +1,200 @@
+{% extends 'navbar.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* Overall background and font */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #e6f2ea; /* soft green background */
+}
+
+/* Container for filters */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    justify-content: center;
+}
+
+.filters select {
+    padding: 10px 15px;
+    border: 2px solid #4caf50;
+    border-radius: 25px;
+    font-size: 16px;
+    min-width: 180px;
+    cursor: pointer;
+    background-color: #f0fff4;
+    transition: all 0.3s;
+}
+
+.filters select:hover {
+    border-color: #388e3c;
+    box-shadow: 0 0 8px rgba(56, 142, 60, 0.4);
+}
+
+/* Materials grid */
+.materials-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    padding: 0 15px;
+}
+
+/* Material card */
+.material-card {
+    background: #f0fff4; /* soft green card */
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(76, 175, 80, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.material-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(76, 175, 80, 0.35);
+}
+
+.material-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #4caf50;
+}
+
+.material-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #2e7d32;
+}
+
+.material-card p {
+    font-size: 14px;
+    color: #4b6250;
+    margin: 4px 0;
+}
+
+.material-card a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 22px;
+    background-color: #4caf50;
+    color: #fff;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.material-card a:hover {
+    background-color: #388e3c;
+    transform: scale(1.05);
+}
+
+/* Leaf accent decorations */
+.material-card::before {
+    content: "🌿";
+    font-size: 24px;
+    position: absolute;
+    top: 10px;
+    left: 15px;
+}
+
+.material-card::after {
+    content: "🍃";
+    font-size: 20px;
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .material-card img {
+        height: 150px;
+    }
+
+    .filters select {
+        min-width: 140px;
+    }
+}
+</style>
+
+<!-- Filters -->
+<div class="filters">
+    <form action="" method="get">
+        {% csrf_token %}
+        <select onchange="this.form.submit()" name="standard_filter">
+            <option value="">---Choose Standard---</option>
+            <option value="6th">6th</option>
+            <option value="7th">7th</option>
+            <option value="8th">8th</option>
+            <option value="9th">9th</option>
+            <option value="10th">10th</option>
+            <option value="11th">11th</option>
+            <option value="12th">12th</option>
+        </select>
+    </form>
+
+    <form action="" method="get">
+        {% csrf_token %}
+        {% if request.GET.standard_filter %}
+            <input type="hidden" name="standard_filter" value="{{ request.GET.standard_filter }}">
+        {% endif %}
+        <select onchange="this.form.submit()" name="subject_filter">
+            <option value="">---Choose Subject---</option>
+            <option value="Tamil">Tamil</option>
+            <option value="English">English</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Social Science">Social Science</option>
+            {% if request.GET.standard_filter == "11th" or request.GET.standard_filter == "12th" %}
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Accountancy">Accountancy</option>
+                <option value="Economics">Economics</option>
+                <option value="Business Studies">Business Studies</option>
+                <option value="History">History</option>
+                <option value="Geography">Geography</option>
+                <option value="Political Science">Political Science</option>
+                <option value="Sociology">Sociology</option>
+                <option value="Psychology">Psychology</option>
+            {% endif %}
+        </select>
+    </form>
+</div>
+
+<!-- Materials Grid -->
+<div class="materials-container">
+    {% for mat in materials %}
+    <div class="material-card">
+        {% if mat.front_page %}
+            <img src="{{ mat.front_page.url }}" alt="">
+        {% else %}
+            <img src="{% static 'vrg.png' %}" alt="">
+        {% endif %}
+        <h3>{{ mat.name }}</h3>
+        <p>{{ mat.description }}</p>
+        <p><strong>Standard:</strong> {{ mat.standard }}</p>
+        <p><strong>Subject:</strong> {{ mat.subject }}</p>
+        <a href="{{ mat.material.url }}">VIEW</a>
+    </div>
+    {% empty %}
+    <span>No materials</span>
+    {% endfor %}
+</div>
+
+{% endblock %}

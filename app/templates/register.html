@@ -1,0 +1,106 @@
+{% extends 'navbar.html' %}
+{% block content %}
+<style>
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    min-height: calc(100vh - 70px); /* Adjust for navbar height if needed */
+}
+
+form {
+    background: rgba(255,255,255,0.95);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 350px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+form:hover {
+    transform: translateY(-5px);
+}
+
+form h1 {
+    color: #2e7d32;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+    width: 90%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+form input:focus {
+    border-color: #43a047;
+    box-shadow: 0 0 8px rgba(67,160,71,0.4);
+    outline: none;
+}
+
+form input[type="submit"] {
+    background: #2e7d32;
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    width: 95%;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+form input[type="submit"]:hover {
+    background: #43a047;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+form p {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+form a {
+    color: #2e7d32;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+form a:hover {
+    color: #43a047;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+    form {
+        width: 90%;
+        padding: 30px 20px;
+    }
+}
+</style>
+
+<div class="center-container">
+    <form action="" method="POST">
+        {% csrf_token %}
+        <h1>Register</h1>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="submit" value="Register">
+        <p>Already have an Account? <a href="{% url 'login' %}">Login</a></p>
+    </form>
+</div>
+{% endblock %}

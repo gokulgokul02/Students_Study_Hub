@@ -1,0 +1,80 @@
+{% extends 'admin_navbar.html' %}
+{% load static %}
+{% block content %}
+<div style="padding: 40px; font-family: 'Poppins', sans-serif; background-color: #f4f7f6; min-height: 100vh;">
+    
+    <!-- Add Material Button -->
+    <a href="{% url 'add_material' %}" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 10px 20px; background-color: #28A745; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 500; transition: background-color 0.3s;">
+        <i class="fa-solid fa-plus"></i>  Add Material
+    </a>
+
+    <!-- Total Materials -->
+    <h3 style="font-size: 24px; color: #333; margin-bottom: 20px;">
+        <i class="fa-solid fa-book" style="color:#28A745; margin-right: 8px;"></i>
+        Total Materials 
+        <span style="background-color: #28A745; color: #fff; padding: 5px 12px; border-radius: 12px;">{{book_count}}</span>
+    </h3>
+
+    <!-- Materials Table -->
+    <table style="width: 100%; border-collapse: collapse; background-color: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <thead style="background-color: #28A745; color: #fff;">
+            <tr>
+                <th style="padding: 12px 15px; text-align: center;">S.No</th>
+                <th style="padding: 12px 15px; text-align: center;">Front Page</th>
+                <th style="padding: 12px 15px; text-align: left;">Material</th>
+                <th style="padding: 12px 15px; text-align: left;">Description</th>
+                <th style="padding: 12px 15px; text-align: center;">Standard</th>
+                <th style="padding: 12px 15px; text-align: center;">Subject</th>
+                <th style="padding: 12px 15px; text-align: center;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for material in material %}
+            <tr style="border-bottom: 1px solid #e0e0e0; transition: background-color 0.3s;">
+                <td style="padding: 12px 15px; text-align: center;">{{ forloop.counter }}</td>
+                
+                {% if material.front_page %}
+                <td style="padding: 8px 15px; text-align: center;">
+                    <img src="{{ material.front_page.url }}" alt="Front Page" style="width: 60px; height: 80px; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                </td>
+                {% else %}
+                <td style="padding: 8px 15px; text-align: center;">
+                    <img src="{% static 'vrg.png' %}" alt="Default" style="width: 60px; height: 80px; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+                </td>
+                {% endif %}
+                
+                <td style="padding: 12px 15px;">
+                    <a href="{{ material.material.url }}" style="color: #007BFF; text-decoration: none;">
+                        <i class="fa-solid fa-file-arrow-down" style="margin-right: 6px;"></i>{{ material.name }}
+                    </a>
+                </td>
+                
+                <td style="padding: 12px 15px;">{{ material.description }}</td>
+                <td style="padding: 12px 15px; text-align: center;">{{ material.standard }}</td>
+                <td style="padding: 12px 15px; text-align: center;">{{ material.subject }}</td>
+                
+                <td style="padding: 12px 15px; text-align: center; display: flex; justify-content: center; gap: 12px; align-items: center;">
+    <a href="{% url 'edit_material' material.id %}" style="color: #007BFF;" title="Edit"><i class="fa-solid fa-pen-to-square"></i></a>
+    <a href="{% url 'delete_material' material.id %}" style="color: #DC3545;" title="Delete"><i class="fa-solid fa-trash"></i></a>
+    <a href="{{ material.material.url }}" style="color: #28A745;" title="Download" download="{{material.name}}"><i class="fa-solid fa-download"></i></a>
+</td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Hover effect on table rows
+    const rows = document.querySelectorAll('table tbody tr');
+    rows.forEach(row => {
+        row.addEventListener('mouseover', () => {
+            row.style.backgroundColor = '#f1f5f8';
+        });
+        row.addEventListener('mouseout', () => {
+            row.style.backgroundColor = '#fff';
+        });
+    });
+</script>
+{% endblock %}

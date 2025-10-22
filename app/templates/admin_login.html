@@ -1,0 +1,35 @@
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f4f7f6; font-family: 'Poppins', sans-serif;">
+    <div style="background-color: #fff; padding: 40px 50px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); width: 100%; max-width: 400px;">
+        <h2 style="text-align: center; color: #28a745; margin-bottom: 25px;">
+            <i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Admin Login
+        </h2>
+
+        <form action="" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+            {% csrf_token %}
+            
+            <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
+                <i class="fa-solid fa-user" style="color: #28a745; margin-right: 10px;"></i>
+                <input type="text" name="username" placeholder="Enter Username" required 
+                       style="border: none; outline: none; width: 100%; font-size: 16px;">
+            </div>
+
+            <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; padding: 10px;">
+                <i class="fa-solid fa-lock" style="color: #28a745; margin-right: 10px;"></i>
+                <input type="password" name="password" placeholder="Enter Password" required 
+                       style="border: none; outline: none; width: 100%; font-size: 16px;">
+            </div>
+
+            <button type="submit" 
+                style="background-color: #28a745; color: #fff; font-size: 16px; border: none; border-radius: 8px; padding: 12px; cursor: pointer; transition: background-color 0.3s;">
+                <i class="fa-solid fa-right-to-bracket" style="margin-right: 8px;"></i>Login
+            </button>
+        </form>
+
+        {% if error %}
+        <p style="color: red; text-align: center; margin-top: 15px;">{{ error }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

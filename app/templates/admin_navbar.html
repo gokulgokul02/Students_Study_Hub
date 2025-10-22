@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+     .sidebar-header img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            object-fit: cover;
+        }
+        .logout-btn:hover {
+    background-color: #c82333; /* darker red on hover */
+}
+</style>
+    <title>{% block title %}Admin Dashboard{% endblock %}</title>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <div class="left_side">
+            <div class="sidebar-header">
+                <img src="{% static 'vrg_study_hub.png' %}" width="100px" height="100px" style="border-radius: 50%;display: flex;align-items: center;justify-items: center;left: 100px;" alt="">
+                <h2>VRG STUDY HUB</h2>
+                <p>ADMIN DASHBOARD</p>
+            </div>
+            <div class="nav">
+                <ul>
+                    <li class="{% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                        <a href="{% url 'admin_dashboard' %}"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'users' %}active{% endif %}">
+                        <a href="{% url 'users' %}"><i class="fa-solid fa-users"></i> Users</a>
+                    </li>
+                    <li class="{% if request.resolver_match.url_name == 'admin_materials' %}active{% endif %}">
+                        <a href="{% url 'admin_materials' %}"><i class="fa-solid fa-book"></i> Materials</a>
+                    </li>
+                </ul>
+                 <a href="{% url 'admin_logout' %}" 
+   class="logout-btn" 
+   style="display: inline-flex; align-items: center; gap: 8px; 
+          padding: 10px 20px; background-color: #DC3545; color: #fff; 
+          text-decoration: none; border-radius: 8px; font-weight: 600; 
+          transition: background-color 0.3s;top: 80px; position: relative;align-items: center;">
+    <i class="fa-solid fa-right-from-bracket"></i> LOGOUT
+</a>
+            </div>
+          
+        </div>
+
+        <main class="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+
+</html>
